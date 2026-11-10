@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontak & Download Game | MERCEDES ONLINE</title>
+  <meta name="description" content="Halaman kontak WhatsApp, Telegram, dan pusat download MERCEDES ONLINE.">
+  <meta name="robots" content="index, follow">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0 0 90px;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      color: #f5f3f3;
+      /* Animated neon gaming background */
+      background: linear-gradient(-45deg, #050515, #101044, #260b3d, #061f35, #16072d);
+      background-size: 400% 400%;
+      animation: neonBackground 18s ease infinite;
+      background-attachment: fixed;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -20%;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 18% 28%, rgba(0, 225, 255, .24), transparent 22%),
+        radial-gradient(circle at 82% 24%, rgba(255, 0, 170, .22), transparent 24%),
+        radial-gradient(circle at 52% 78%, rgba(123, 55, 255, .25), transparent 28%);
+      filter: blur(18px);
+      animation: glowFloat 14s ease-in-out infinite alternate;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      opacity: .22;
+      background-image:
+        linear-gradient(rgba(0, 220, 255, .16) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 0, 190, .13) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
+      animation: gridDrift 24s linear infinite;
+    }
+
+    @keyframes neonBackground {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes glowFloat {
+      0% { transform: translate3d(-3%, -2%, 0) scale(.96); }
+      100% { transform: translate3d(3%, 2%, 0) scale(1.08); }
+    }
+    @keyframes gridDrift {
+      from { background-position: 0 0, 0 0; }
+      to { background-position: 0 96px, 96px 0; }
+    }
+
+    .game-container {
+      perspective: 1100px;
+    }
+
+    /* Floating neon orbs over the background */
+    .ambient-orbs {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: -1;
+    }
+    .ambient-orbs span {
+      position: absolute;
+      display: block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #73f7ff;
+      box-shadow: 0 0 10px 3px rgba(0,220,255,.55), 0 0 24px rgba(0,220,255,.35);
+      opacity: .65;
+      animation: orbRise 13s linear infinite;
+    }
+    .ambient-orbs span:nth-child(1) { left: 8%; bottom: -10%; animation-delay: 0s; }
+    .ambient-orbs span:nth-child(2) { left: 24%; bottom: -15%; animation-delay: 4s; background:#ff75e6; box-shadow:0 0 12px 3px #ff43ce; }
+    .ambient-orbs span:nth-child(3) { left: 47%; bottom: -12%; animation-delay: 2s; }
+    .ambient-orbs span:nth-child(4) { left: 71%; bottom: -18%; animation-delay: 6s; background:#ffd76c; box-shadow:0 0 12px 3px #ffbd37; }
+    .ambient-orbs span:nth-child(5) { left: 91%; bottom: -10%; animation-delay: 8s; background:#ff75e6; box-shadow:0 0 12px 3px #ff43ce; }
+    @keyframes orbRise {
+      0% { transform: translateY(0) scale(.5); opacity: 0; }
+      15% { opacity: .7; }
+      85% { opacity: .45; }
+      100% { transform: translateY(-115vh) scale(1.4); opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+
+    .marquee {
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      background: rgba(0,0,0,0.7);
+      padding: 10px 0;
+    }
+    .marquee span {
+      display: inline-block;
+      padding-left: 100%;
+      animation: scroll 25s linear infinite;
+      font-size: 20px;
+      font-weight: bold;
+      color: yellow;
+    }
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    h1 {
+      margin: 20px 0;
+      font-size: clamp(30px, 5vw, 42px);
+      font-weight: bold;
+      color: white;
+      text-shadow: 0 0 6px black, 0 0 12px pink;
+      animation: blink 1.5s infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; text-shadow: 0 0 6px #443b3b, 0 0 15px pink, 0 0 25px hotpink; }
+      50% { opacity: .65; text-shadow: 0 0 3px black, 0 0 6px pink; }
+    }
+
+    .intro {
+      max-width: 850px;
+      margin: 0 auto 20px;
+      padding: 0 16px;
+      line-height: 1.6;
+    }
+
+    .section-title {
+      margin: 42px 12px 8px;
+      font-size: clamp(24px, 4vw, 32px);
+      color: #ffe36e;
+      text-shadow: 0 2px 8px #000;
+    }
+    .section-subtitle {
+      margin: 0 12px 22px;
+      color: #eee;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      max-width: 700px;
+      margin: 20px auto 40px;
+      padding: 0 14px;
+    }
+
+    .item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: rgba(142, 94, 94, 0.18);
+      padding: 15px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 15px;
+      text-decoration: none;
+      color: #f5f5f5;
+      transition: transform .3s, box-shadow .3s;
+      animation: zoomIn 1s ease forwards;
+    }
+    @keyframes zoomIn {
+      0% { transform: scale(.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .item img {
+      width: 100%;
+      max-width: 180px;
+      min-height: 110px;
+      object-fit: contain;
+      background: rgba(27,2,2,.8);
+      border-radius: 15px;
+      padding: 10px;
+      box-shadow: 0 2px 5px #f9f9f9;
+      transition: transform .4s ease;
+    }
+    .item:hover img { transform: rotate(3deg) scale(1.04); }
+    .item:hover { border-color: rgba(255,220,110,.55); }
+    .item p {
+      margin: 12px 0 0;
+      font-size: 18px;
+      font-weight: bold;
+      text-shadow: 0 0 4px #000;
+      animation: updown 2s infinite ease-in-out;
+    }
+    @keyframes updown {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    .item:hover {
+      transform: scale(1.03);
+      box-shadow: 0 6px 15px rgba(246,243,243,.35);
+    }
+
+    /* Kartu game dan tombol download */
+    .game-container {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      max-width: 1120px;
+      margin: 24px auto 50px;
+      padding: 0 14px;
+    }
+    .game-card {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: 14px 12px 18px;
+      border: 1px solid rgba(255,255,255,.30);
+      border-radius: 18px;
+      background: linear-gradient(155deg, rgba(29,12,55,.96), rgba(68,17,78,.90));
+      box-shadow: 0 8px 22px rgba(0,0,0,.45), 0 0 18px rgba(177,75,255,.14);
+      transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+      animation: cardFloat 5s ease-in-out infinite;
+    }
+    .game-card:nth-child(2) { animation-delay: -1.1s; }
+    .game-card:nth-child(3) { animation-delay: -2.2s; }
+    .game-card:nth-child(4) { animation-delay: -3.3s; }
+
+    .game-card::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: -65%;
+      left: -85%;
+      width: 65%;
+      height: 230%;
+      transform: rotate(25deg);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.18), transparent);
+      animation: cardShine 7s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .game-card:hover {
+      transform: translateY(-10px) scale(1.025);
+      border-color: rgba(255,220,110,.8);
+      box-shadow: 0 16px 32px rgba(0,0,0,.58), 0 0 26px rgba(0,220,255,.28);
+    }
+    @keyframes cardFloat {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -7px; }
+    }
+    @keyframes cardShine {
+      0%, 68% { left: -85%; opacity: 0; }
+      75% { opacity: 1; }
+      100% { left: 145%; opacity: 0; }
+    }
+
+    .game-card img {
+      width: 100%;
+      height: 165px;
+      object-fit: contain;
+      border-radius: 12px;
+      background: rgba(0,0,0,.38);
+      margin-bottom: 12px;
+      filter: drop-shadow(0 0 9px rgba(255,205,70,.28));
+      animation: logoFloat 3.4s ease-in-out infinite;
+      transition: transform .35s ease, filter .35s ease;
+    }
+    .game-card:nth-child(even) img { animation-delay: -1.7s; }
+    .game-card:hover img {
+      transform: scale(1.09) rotate(-2deg);
+      filter: drop-shadow(0 0 16px rgba(255,215,90,.72));
+    }
+    @keyframes logoFloat {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -6px; }
+    }
+
+    .game-card h3 {
+      min-height: 42px;
+      margin: 0 0 12px;
+      color: #ffe36e;
+      font-size: 19px;
+      text-shadow: 0 0 8px rgba(255,190,40,.55), 0 2px 5px #000;
+      letter-spacing: .4px;
+    }
+    .download-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .download-btn {
+      display: block;
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      padding: 10px 8px;
+      border: 1px solid rgba(255,255,255,.20);
+      border-radius: 24px;
+      background: linear-gradient(100deg, #a64db5, #287bd0, #a64db5);
+      background-size: 220% 100%;
+      color: #fff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: bold;
+      text-shadow: 0 1px 3px rgba(0,0,0,.5);
+      box-shadow: 0 4px 12px rgba(0,0,0,.25);
+      transition: transform .22s ease, filter .22s ease, box-shadow .22s ease;
+      animation: buttonFlow 5s ease infinite;
+    }
+    .download-btn:hover {
+      transform: translateY(-3px) scale(1.045);
+      filter: brightness(1.2);
+      box-shadow: 0 7px 18px rgba(0,190,255,.38);
+    }
+    .download-btn:active { transform: scale(.97); }
+    @keyframes buttonFlow {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .menu {
+      display: flex;
+      justify-content: space-around;
+      background: #080808;
+      padding: 10px 0;
+      border-top: 2px solid lime;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      z-index: 999;
+    }
+    .menu a { text-decoration: none; color: white; flex: 1; }
+    .menu-item { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; transition: .3s; }
+    .menu-item:hover { transform: scale(1.08); color: yellow; }
+    .menu-item i { font-size: 20px; }
+
+    @media (max-width: 850px) {
+      .game-container { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 620px; }
+    }
+    @media (max-width: 520px) {
+      .container { gap: 12px; }
+      .item { padding: 10px; }
+      .item p { font-size: 15px; }
+      .game-container { gap: 10px; padding: 0 10px; }
+      .game-card { padding: 10px 8px 13px; }
+      .game-card img { height: 125px; }
+      .game-card h3 { font-size: 16px; }
+      .download-btn { font-size: 10px; padding: 10px 4px; }
+      .menu-item { font-size: 10px; }
+    }
+  </style>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <div class="ambient-orbs" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="marquee">
+    <span>📢 Selamat datang di halaman WhatsApp & Telegram MERCEDES ONLINE! Klik logo untuk menghubungi kami dan lihat pilihan download di bawah 🥰</span>
+  </div>
+
+  <h1>🥰 nana & MIKA 🥰</h1>
+  <p class="intro">✨ Selamat datang ke laman nana & MIKA! Di sini anda boleh mendapatkan maklumat permainan, pautan muat turun terkini serta menghubungi admin kami melalui WhatsApp atau Telegram. Terima kasih kerana berkunjung! 💜.</p>
+
+  <h2 class="section-title">HUBUNGI KAMI</h2>
+  <div class="container">
+    <a class="item" href="https://wa.me/601112141598" target="_blank" rel="noopener">
+      <img src="MERCEDES668.JPG.jpg" alt="Mercedes 668">
+      <p>WhatsApp nana & MIKA</p>
+    </a>
+
+    <a class="item" href="https://wa.me/60149017213" target="_blank" rel="noopener">
+      <img src="MERCEDES711.JPG.jpg" alt="Mercedes 711">
+      <p>WhatsApp Mercedes711</p>
+    </a>
+
+    <a class="item" href="https://wa.me/601112608422" target="_blank" rel="noopener">
+      <img src="MERCEDES711.JPG.jpg" alt="Mercedes 711 backup">
+      <p>WhatsApp Mercedes711 BACKUP</p>
+    </a>
+
+    <a class="item" href="https://t.me/Mercedes668" target="_blank" rel="noopener">
+      <img src="MERCEDES668.JPG.jpg" alt="Telegram Mercedes 668">
+      <p>Telegram Mercedes668</p>
+    </a>
+
+    <a class="item" href="https://t.me/Mercedes711" target="_blank" rel="noopener">
+      <img src="MERCEDES711.JPG.jpg" alt="Telegram Mercedes 711">
+      <p>Telegram Mercedes711</p>
+    </a>
+
+    <a class="item" href="https://t.me/Mercedes668" target="_blank" rel="noopener">
+      <img src="PAYOUT.JPG" alt="Channel payout">
+      <p>Channel Payout</p>
+    </a>
+  </div>
+
+  <h2 class="section-title">GAME & DOWNLOAD CENTER</h2>
+  <p class="section-subtitle">🎮 Pilih permainan kegemaran anda di bawah dan dapatkan pautan muat turun mengikut peranti pilihan anda.
+
+📱 iOS | Android | 💻 PC
+
+✨ Semua pautan dan maklumat permainan disediakan untuk memudahkan akses anda.
+
+Jika memerlukan bantuan, sila hubungi admin kami melalui WhatsApp atau Telegram. 💜</p>
+
+  <div class="game-container">
+    <!-- GAME 1: Ganti nama, gambar, dan URL tombol di bawah -->
+    <section class="game-card">
+      <img src="918kiss.png" alt="Gambar Game 1">
+      <h3>918Kiss</h3>
+      <div class="download-links">
+        <a class="download-btn" href="https://b1.918kiss.com/" target="_blank" rel="noopener">ANDROID DOWNLOAD 🚀</a>
+        <a class="download-btn" href="https://yop1.918kiss.com/" target="_blank" rel="noopener">IOS DOWNLOAD 🚀</a>
+        <a class="download-btn" href="https://yop1.918kiss.com/" target="_blank" rel="noopener">PC DOWNLOAD 🚀</a>
+        <a class="download-btn" href="https://maricuci.com/" target="_blank" rel="noopener">WEBSITE 🚀</a>
+      </div>
+    </section>
+
+    <!-- GAME 2 -->
+    <section class="game-card">
+      <img src="mega888.png" alt="Gambar Game 2">
+      <h3>Mega888</h3>
+      <div class="download-links">
+        <a class="download-btn" href="https://www.mega888apk.app/" target="_blank" rel="noopener">ANDROID DOWNLOAD 🚀</a>
+        <a class="download-btn" href="https://m.mgwin882.com/mega/index.html" target="_blank" rel="noopener">IOS DOWNLOAD 🚀</a>
+        <a class="download-btn" href="https://m3.mega599.com/mega/index.html" target="_blank" rel="noopener"> PC DOWNLOAD🚀</a>
+        <a class="download-btn" href="https://maricuci.com/" target="_blank" rel="noopener">WEBSITE  🚀</a>
+      </div>
+    </section>
+
+    <!-- GAME 3 -->
+    <section class="game-card">
+      <img src="pussy888.png" alt="Gambar Game 3">
+      <h3>Pussy888</h3>
+      <div class="download-links">
+        <a class="download-btn" href="https://ytl.pussy888.com/" target="_blank" rel="noopener">ANDROID DOWNLOAD 🚀</a>
+        <a class="download-btn" href="https://md.pussy888.com" target="_blank" rel="noopener">IOS DOWNLOAD 🚀</a>
+        <a class="download-btn" href="https://pussy888.mobi/Lobby/index.html" target="_blank" rel="noopener">PC DOWNLOAD 🚀</a>
+        <a class="download-btn" href="https://maricuci.com/" target="_blank" rel="noopener">WEBSITE 🚀</a>
+      </div>
+    </section>
+
+    <!-- GAME 4 -->
+    <section class="game-card">
+      <img src="newton.png" alt="Gambar Game 4">
+      <h3>Newtown Casino</h3>
+      <div class="download-links">
+        <a class="download-btn" href="m.newmax11.com" target="_blank" rel="noopener">ANDROID DOWNLOAD 🚀</a>
+        <a class="download-btn" href="www.newmax11.com" target="_blank" rel="noopener">IOS DOWNLOAD 🚀</a>
+        <a class="download-btn" href="https://www.nbig33.com/" target="_blank" rel="noopener">PC DOWNLOAD 🚀</a>
+        <a class="download-btn" href="https://maricuci.com/" target="_blank" rel="noopener">WEBSITE 🚀</a>
+      </div>
+    </section>
+  </div>
+
+  <div class="menu">
+    <a href="https://t.me/Mercedes668" target="_blank" rel="noopener">
+      <div class="menu-item"><i class="fa fa-home"></i><span>Telegram 668</span></div>
+    </a>
+    <a href="https://t.me/Mercedes711" target="_blank" rel="noopener">
+      <div class="menu-item"><i class="fa fa-user-plus"></i><span>Daftar</span></div>
+    </a>
+    <a href="https://t.me/Mercedes711" target="_blank" rel="noopener">
+      <div class="menu-item"><i class="fa fa-comment"></i><span>Chat</span></div>
+    </a>
+  </div>
+</body>
+</html>
